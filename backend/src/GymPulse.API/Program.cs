@@ -1,14 +1,33 @@
+using GymPulse.Application;
+using GymPulse.Application.Settings;
+using GymPulse.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Register framework services.
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Register application services.
+builder.Services.AddApplication();
+
+// Register infrastructure services.
+builder.Services.AddInfrastructure();
+
+// Register strongly typed configuration.
+builder.Services.AddOptions<GymSettings>()
+    .Bind(builder.Configuration.GetSection(
+        GymSettings.SectionName))
+    .Validate(
+        settings => !string.IsNullOrWhiteSpace(settings.GymName),
+        "Gym name is required.")
+    .Validate(
+        settings => settings.MembershipExpiryReminderDays >= 0,
+        "Reminder days cannot be negative.")
+    .ValidateOnStart();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
