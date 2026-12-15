@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GymPulse.API/GymPulse.API.csproj" Id="a4aa4ff5-26c6-46d2-9c54-067f847d5a77" />
+    <Project Path="src/GymPulse.Application/GymPulse.Application.csproj" Id="1ccbbab8-583b-4abf-aef4-b059ecef1cbd" />
+    <Project Path="src/GymPulse.Domain/GymPulse.Domain.csproj" Id="30f9fe45-5905-47be-a729-8653bbc3d06a" />
+    <Project Path="src/GymPulse.Infrastructure/GymPulse.Infrastructure.csproj" Id="64753ba1-8974-4e64-848e-a0c9e1b0ecf6" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GymPulse.IntegrationTests/GymPulse.IntegrationTests.csproj" Id="b9a15ae6-d901-44ab-8f0f-8bcf8b5d4c95" />
+    <Project Path="tests/GymPulse.UnitTests/GymPulse.UnitTests.csproj" Id="33251b23-df42-4db6-82c0-ee3393f69cc9" />
+  </Folder>
+</Solution>

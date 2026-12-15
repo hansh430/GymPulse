@@ -1,0 +1,42 @@
+using GymPulse.Application;
+using GymPulse.Application.Settings;
+using GymPulse.Infrastructure;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Register framework services.
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+
+// Register application services.
+builder.Services.AddApplication();
+
+// Register infrastructure services.
+builder.Services.AddInfrastructure();
+
+// Register strongly typed configuration.
+builder.Services.AddOptions<GymSettings>()
+    .Bind(builder.Configuration.GetSection(
+        GymSettings.SectionName))
+    .Validate(
+        settings => !string.IsNullOrWhiteSpace(settings.GymName),
+        "Gym name is required.")
+    .Validate(
+        settings => settings.MembershipExpiryReminderDays >= 0,
+        "Reminder days cannot be negative.")
+    .ValidateOnStart();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
