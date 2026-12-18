@@ -1,6 +1,7 @@
 ﻿
 using GymPulse.Application.Interfaces;
 using GymPulse.Infrastructure.Persistence;
+using GymPulse.Infrastructure.Repositories;
 using GymPulse.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -29,6 +30,10 @@ public static class DependencyInjection
         {
             options.UseSqlServer(connectionString);
         });
+
+        // Register repositories.
+        services.AddScoped<
+            IMemberRepository, MemberRepository>();
 
         return services;
     }

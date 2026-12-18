@@ -1,0 +1,72 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@GymPulse_HostAddress = https://localhost:7170
+
+### Register a new member
+
+POST {{GymPulse_HostAddress}}/api/members
+Content-Type: application/json
+
+{
+  "firstName": "Rahul",
+  "lastName": "Sharma",
+  "email": "rahul@example.com",
+  "phoneNumber": "9876543210",
+  "dateOfBirth": "1998-05-15"
+}
+
+### Get all members
+
+GET {{GymPulse_HostAddress}}/api/members
+Accept: application/json
+
+### Get member by ID
+
+@memberId = 6b6da644-2fe7-4f3e-af32-f3fa97ab6e4d
+
+GET {{GymPulse_HostAddress}}/api/members/{{memberId}}
+Accept: application/json
+
+### Duplicate email test
+
+POST {{GymPulse_HostAddress}}/api/members
+Content-Type: application/json
+
+{
+  "firstName": "Amit",
+  "lastName": "Verma",
+  "email": "rahul@example.com",
+  "phoneNumber": "9876543211",
+  "dateOfBirth": "1997-08-10"
+}
+
+### Invalid email test
+
+POST {{GymPulse_HostAddress}}/api/members
+Content-Type: application/json
+
+{
+  "firstName": "Amit",
+  "lastName": "Verma",
+  "email": "invalid-email",
+  "phoneNumber": "9876543211",
+  "dateOfBirth": "1997-08-10"
+}
+
+### Future date of birth test
+
+POST {{GymPulse_HostAddress}}/api/members
+Content-Type: application/json
+
+{
+  "firstName": "Amit",
+  "lastName": "Verma",
+  "email": "amit@example.com",
+  "phoneNumber": "9876543211",
+  "dateOfBirth": "2099-01-01"
+}
+
+### Member not found test
+
+GET {{GymPulse_HostAddress}}/api/members/00000000-0000-0000-0000-000000000000
+Accept: application/json
