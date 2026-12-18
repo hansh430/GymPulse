@@ -14,7 +14,10 @@ public class GymPulseDbContext : DbContext
 
     public DbSet<Membership> Memberships => Set<Membership>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    public DbSet<Member> Members => Set<Member>();
+
+    protected override void OnModelCreating(
+        ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
