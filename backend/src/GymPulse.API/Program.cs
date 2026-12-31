@@ -12,7 +12,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddApplication();
 
 // Register infrastructure services.
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 // Register strongly typed configuration.
 builder.Services.AddOptions<GymSettings>()
