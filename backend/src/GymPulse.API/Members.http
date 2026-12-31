@@ -8,11 +8,11 @@ POST {{GymPulse_HostAddress}}/api/members
 Content-Type: application/json
 
 {
-  "firstName": "vikas",
-  "lastName": "Gupta",
-  "email": "vikas.gupta@example.com",
-  "phoneNumber": "9875463220",
-  "dateOfBirth": "1999-06-10"
+  "firstName": "avi",
+  "lastName": "Sharma",
+  "email": "rahul@example.com",
+  "phoneNumber": "9876543513",
+  "dateOfBirth": "1998-05-12"
 }
 
 ### Get all members
