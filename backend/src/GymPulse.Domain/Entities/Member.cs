@@ -27,12 +27,71 @@ public class Member
         DateOnly dateOfBirth,
         DateTime createdAtUtc)
     {
+        ValidateDetails(
+            firstName,
+            lastName,
+            email,
+            phoneNumber,
+            dateOfBirth,
+            DateOnly.FromDateTime(createdAtUtc));
+
+        Id = Guid.NewGuid();
+        FirstName = firstName.Trim();
+        LastName = lastName.Trim();
+        Email = email.Trim().ToLowerInvariant();
+        PhoneNumber = phoneNumber.Trim();
+        DateOfBirth = dateOfBirth;
+        CreatedAtUtc = createdAtUtc;
+        IsActive = true;
+    }
+
+    public void UpdateDetails(
+        string firstName,
+        string lastName,
+        string email,
+        string phoneNumber,
+        DateOnly dateOfBirth,
+        DateOnly today)
+    {
+        ValidateDetails(
+            firstName,
+            lastName,
+            email,
+            phoneNumber,
+            dateOfBirth,
+            today);
+
+        FirstName = firstName.Trim();
+        LastName = lastName.Trim();
+        Email = email.Trim().ToLowerInvariant();
+        PhoneNumber = phoneNumber.Trim();
+        DateOfBirth = dateOfBirth;
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
+
+    public void Activate()
+    {
+        IsActive = true;
+    }
+
+    private static void ValidateDetails(
+        string firstName,
+        string lastName,
+        string email,
+        string phoneNumber,
+        DateOnly dateOfBirth,
+        DateOnly today)
+    {
         ArgumentException.ThrowIfNullOrWhiteSpace(firstName);
         ArgumentException.ThrowIfNullOrWhiteSpace(lastName);
         ArgumentException.ThrowIfNullOrWhiteSpace(email);
         ArgumentException.ThrowIfNullOrWhiteSpace(phoneNumber);
 
-        if (dateOfBirth > DateOnly.FromDateTime(createdAtUtc))
+        if (dateOfBirth > today)
         {
             throw new ArgumentException(
                 "Date of birth cannot be in the future.",
@@ -57,24 +116,5 @@ public class Member
             throw new ArgumentException(
                 "Phone number cannot exceed 20 characters.");
         }
-
-        Id = Guid.NewGuid();
-        FirstName = firstName.Trim();
-        LastName = lastName.Trim();
-        Email = email.Trim().ToLowerInvariant();
-        PhoneNumber = phoneNumber.Trim();
-        DateOfBirth = dateOfBirth;
-        CreatedAtUtc = createdAtUtc;
-        IsActive = true;
-    }
-
-    public void Deactivate()
-    {
-        IsActive = false;
-    }
-
-    public void Activate()
-    {
-        IsActive = true;
     }
 }

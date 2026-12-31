@@ -8,11 +8,11 @@ POST {{GymPulse_HostAddress}}/api/members
 Content-Type: application/json
 
 {
-  "firstName": "Rahul",
-  "lastName": "Sharma",
-  "email": "rahul@example.com",
-  "phoneNumber": "9876543210",
-  "dateOfBirth": "1998-05-15"
+  "firstName": "vikas",
+  "lastName": "Gupta",
+  "email": "vikas.gupta@example.com",
+  "phoneNumber": "9875463220",
+  "dateOfBirth": "1999-06-10"
 }
 
 ### Get all members
@@ -70,3 +70,150 @@ Content-Type: application/json
 
 GET {{GymPulse_HostAddress}}/api/members/00000000-0000-0000-0000-000000000000
 Accept: application/json
+
+
+
+### Update existing member
+
+PUT {{GymPulse_HostAddress}}/api/members/{{memberId}}
+Content-Type: application/json
+
+{
+  "firstName": "Rohit",
+  "lastName": "Sharma",
+  "email": "rohit@example.com",
+  "phoneNumber": "9876543212",
+  "dateOfBirth": "1998-05-15"
+}
+
+### Verify updated member
+
+GET {{GymPulse_HostAddress}}/api/members/{{memberId}}
+Accept: application/json
+
+### Deactivate member
+
+PATCH {{GymPulse_HostAddress}}/api/members/{{memberId}}/deactivate
+
+### Verify deactivated member
+
+GET {{GymPulse_HostAddress}}/api/members/{{memberId}}
+Accept: application/json
+
+### Activate member
+
+PATCH {{GymPulse_HostAddress}}/api/members/{{memberId}}/activate
+
+### Verify activated member
+
+GET {{GymPulse_HostAddress}}/api/members/{{memberId}}
+Accept: application/json
+
+### Update nonexistent member
+
+PUT {{GymPulse_HostAddress}}/api/members/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Member",
+  "email": "test@example.com",
+  "phoneNumber": "9876543210",
+  "dateOfBirth": "1998-05-15"
+}
+
+### Deactivate nonexistent member
+
+PATCH {{GymPulse_HostAddress}}/api/members/00000000-0000-0000-0000-000000000000/deactivate
+
+### Activate nonexistent member
+
+PATCH {{GymPulse_HostAddress}}/api/members/00000000-0000-0000-0000-000000000000/activate
+
+
+
+### 1. Default pagination
+
+GET {{GymPulse_HostAddress}}/api/members
+Accept: application/json
+
+### 2. Search by first name
+
+GET {{GymPulse_HostAddress}}/api/members?search=vikas
+Accept: application/json
+
+### 3. Search by last name
+
+GET {{GymPulse_HostAddress}}/api/members?search=sharma
+Accept: application/json
+
+### 4. Search by email
+
+GET {{GymPulse_HostAddress}}/api/members?search=example.com
+Accept: application/json
+
+### 5. Filter active members
+
+GET {{GymPulse_HostAddress}}/api/members?isActive=true
+Accept: application/json
+
+### 6. Filter inactive members
+
+GET {{GymPulse_HostAddress}}/api/members?isActive=false
+Accept: application/json
+
+### 7. Sort by first name ascending
+
+GET {{GymPulse_HostAddress}}/api/members?sortBy=firstName&sortDescending=false
+Accept: application/json
+
+### 8. Sort by first name descending
+
+GET {{GymPulse_HostAddress}}/api/members?sortBy=firstName&sortDescending=true
+Accept: application/json
+
+### 9. Pagination - first page
+
+GET {{GymPulse_HostAddress}}/api/members?pageNumber=1&pageSize=2
+Accept: application/json
+
+### 10. Pagination - second page
+
+GET {{GymPulse_HostAddress}}/api/members?pageNumber=2&pageSize=2
+Accept: application/json
+
+### 11. Combined search, filter, sort and pagination
+
+GET {{GymPulse_HostAddress}}/api/members?search=sharma&isActive=true&sortBy=firstName&sortDescending=false&pageNumber=1&pageSize=2
+Accept: application/json
+
+### 12. No matching records
+
+GET {{GymPulse_HostAddress}}/api/members?search=nonexistent123456
+Accept: application/json
+
+### 13. Invalid page number
+
+GET {{GymPulse_HostAddress}}/api/members?pageNumber=0
+Accept: application/json
+
+### 14. Invalid page size
+
+GET {{GymPulse_HostAddress}}/api/members?pageSize=101
+Accept: application/json
+
+### 15. Invalid sorting field
+
+GET {{GymPulse_HostAddress}}/api/members?sortBy=invalidField
+Accept: application/json
+
+### 16. Page beyond available records
+
+GET {{GymPulse_HostAddress}}/api/members?pageNumber=999&pageSize=10
+Accept: application/json
+
+### 17. Invalid active status
+
+GET {{GymPulse_HostAddress}}/api/members?isActive=invalid
+Accept: application/json
+
