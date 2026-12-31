@@ -1,6 +1,7 @@
 using GymPulse.Application;
 using GymPulse.Application.Settings;
 using GymPulse.Infrastructure;
+using GymPulse.API.ExceptionHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,7 +27,13 @@ builder.Services.AddOptions<GymSettings>()
         "Reminder days cannot be negative.")
     .ValidateOnStart();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {

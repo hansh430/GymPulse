@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\GymPulse.API\GymPulse.API.csproj" />
     <ProjectReference Include="..\..\src\GymPulse.Application\GymPulse.Application.csproj" />
     <ProjectReference Include="..\..\src\GymPulse.Domain\GymPulse.Domain.csproj" />
   </ItemGroup>
